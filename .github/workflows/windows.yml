@@ -11,7 +11,8 @@ permissions:
 
 jobs:
   build:
-    runs-on: windows-latest
+    # Newer images have Visual Studio 2026, whose library refuses the Clang 20 they come with.
+    runs-on: windows-2022
     timeout-minutes: 30
 
     steps:

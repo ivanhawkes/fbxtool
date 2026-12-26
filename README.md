@@ -82,7 +82,7 @@ cmake --build --preset clang-release
 .\build\clang-release\source\apps\fbxtool\fbxtool.exe -h
 ```
 
-It needs Windows 10 version 1903 or later.
+Visual Studio's library refuses a Clang older than it knows: Visual Studio 2022 takes Clang 20, and Visual Studio 2026 needs Clang 22 or newer. The tool needs Windows 10 version 1903 or later.
 
 ## Checks
 
