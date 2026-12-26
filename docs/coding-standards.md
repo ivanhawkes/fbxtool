@@ -10,8 +10,12 @@ clang-tidy. It passes before every commit. The rest is for the author and the re
 
 ## Language and toolchain
 
-- C++20, Clang 21, Linux on x86-64, built with CMake presets and Ninja.
-- Text is UTF-8 in `std::string`, with no wide-string types. Formatting is `std::format`.
+- C++20, Clang, CMake presets and Ninja. Developed with Clang 21 on Linux on x86-64, and built on
+  Windows with Clang and Visual Studio's libraries by `.github/workflows/windows.yml`.
+- The tool and its library use standard C++, not a platform's own calls, so that both platforms build
+  them. The scripts and the command-line tests are for Linux alone.
+- Text is UTF-8 in `std::string`, with no wide-string types. On Windows `fbxtool.manifest` makes that
+  true of arguments and file names. Formatting is `std::format`.
 - Warnings are errors in `scripts/check.sh`. A new warning is fixed, not suppressed.
 - `.clang-format` and `.clang-tidy` are Jettison's: Allman braces, tabs of 4 columns, 104 columns a
   line. A clang-tidy exclusion says why.

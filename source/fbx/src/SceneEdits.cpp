@@ -4,7 +4,11 @@
 
 #include <algorithm>
 #include <array>
+#include <cstddef>
+#include <cstdint>
 #include <format>
+#include <iterator>
+#include <map>
 #include <optional>
 #include <set>
 #include <stdexcept>

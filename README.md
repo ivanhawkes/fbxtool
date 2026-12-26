@@ -72,4 +72,18 @@ cmake --build --preset clang-release
 
 The first configure downloads the libraries, at pinned versions: [ufbx](https://github.com/ufbx/ufbx) to read FBX, [yaml-cpp](https://github.com/jbeder/yaml-cpp) and, for the tests, [doctest](https://github.com/doctest/doctest). The Autodesk FBX SDK is no longer needed.
 
+## On Windows
+
+You need [Visual Studio's Build Tools](https://visualstudio.microsoft.com/downloads/) with "Desktop development with C++", for its libraries, and [LLVM](https://github.com/llvm/llvm-project/releases), CMake and Ninja on the `PATH`. The commands are the same, without `devenv`:
+
+```
+cmake --preset clang-release
+cmake --build --preset clang-release
+.\build\clang-release\source\apps\fbxtool\fbxtool.exe -h
+```
+
+It needs Windows 10 version 1903 or later.
+
+## Checks
+
 `scripts/check.sh` runs the tests and checks the code against the [coding standards](docs/coding-standards.md).

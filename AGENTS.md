@@ -1,7 +1,8 @@
 # FbxTool
 
 A C++20 command-line tool that renames the bones and animations in FBX files, so they can move from
-one source or engine to another. Linux, Clang 21, NixOS. [README](README.md) says how to use it.
+one source or engine to another. Developed with Clang 21 on NixOS, and built on Windows too.
+[README](README.md) says how to use it.
 
 ## Rules
 

@@ -1,7 +1,11 @@
 add_executable(fbxtool main.cpp)
+if(WIN32)
+	target_sources(fbxtool PRIVATE fbxtool.manifest)
+endif()
 target_link_libraries(fbxtool PRIVATE FbxTool::Fbx ufbx::ufbx fbxtool_warnings)
 
-if(FBXTOOL_BUILD_TESTS)
+# They run the tool through a POSIX shell.
+if(FBXTOOL_BUILD_TESTS AND NOT WIN32)
 	add_executable(fbxtool_cli_tests tests/CommandLineTests.cpp)
 	target_compile_definitions(fbxtool_cli_tests PRIVATE
 		FBXTOOL_PATH="$<TARGET_FILE:fbxtool>"

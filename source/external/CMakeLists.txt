@@ -15,7 +15,9 @@ FetchContent_MakeAvailable(ufbx)
 add_library(ufbx STATIC "${ufbx_SOURCE_DIR}/ufbx.c")
 add_library(ufbx::ufbx ALIAS ufbx)
 target_include_directories(ufbx SYSTEM PUBLIC "${ufbx_SOURCE_DIR}")
-target_link_libraries(ufbx PRIVATE m)
+if(UNIX)
+	target_link_libraries(ufbx PRIVATE m)
+endif()
 
 # The files ufbx tests itself on, written by Maya, 3ds Max and Blender, which the tests read too.
 set(FBXTOOL_SAMPLE_DIR "${ufbx_SOURCE_DIR}/data" PARENT_SCOPE)

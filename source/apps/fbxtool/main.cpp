@@ -1,6 +1,7 @@
 #include <ufbx.h>
 
 #include <algorithm>
+#include <cctype>
 #include <cstdlib>
 #include <exception>
 #include <filesystem>
@@ -11,7 +12,6 @@
 #include <stdexcept>
 #include <string>
 #include <string_view>
-#include <strings.h>
 #include <system_error>
 #include <vector>
 
@@ -202,12 +202,21 @@ void ProcessFile(
 	std::cout << std::format("  wrote {}\n", output.string());
 }
 
+bool IsFbxFile(const std::filesystem::path &path)
+{
+	std::string extension = path.extension().string();
+	std::ranges::transform(
+	    extension, extension.begin(),
+	    [](unsigned char character) { return static_cast<char>(std::tolower(character)); });
+	return extension == ".fbx";
+}
+
 std::vector<std::filesystem::path> ListFbxFiles(const std::filesystem::path &folder)
 {
 	std::vector<std::filesystem::path> files;
 	for (const auto &entry : std::filesystem::directory_iterator{folder})
 	{
-		if (entry.is_regular_file() && strcasecmp(entry.path().extension().c_str(), ".fbx") == 0)
+		if (entry.is_regular_file() && IsFbxFile(entry.path()))
 			files.push_back(entry.path());
 	}
 	std::ranges::sort(files);
