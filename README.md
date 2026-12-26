@@ -14,6 +14,10 @@ It can:
 
 Everything else in the file is written back as it was read, in the format it came in, binary or ASCII. Only the comments in an ASCII file are lost. It needs FBX 7 (2011) or later; most exporters have written that for years.
 
+## AI disclosure
+
+This project uses AI. For version 2.0.0, Claude, Anthropic's AI model, wrote most of the code, tests, build files and documentation through Claude Code, directed by Ivan Hawkes. That covers the move from the Autodesk FBX SDK to CMake and Clang, and both MetaHuman bone maps. Release 0.1 is the version from before this.
+
 # Example Use
 
 One file, with the Mixamo names and fixes:
