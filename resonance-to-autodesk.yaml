@@ -1,0 +1,210 @@
+joints:
+  - oldName: pelvis01
+    newName: Hips
+    physicsProxy: Hips__phys
+    ragdollProxy: Hips__ragdoll
+    primitiveType: Capsule
+  - oldName: spineA01
+    newName: Spine
+    physicsProxy: Spine__phys
+    ragdollProxy: Spine__ragdoll
+    primitiveType: Capsule
+    parentNode: Hips__ragdoll
+  - oldName: spineB01
+    newName: Spine1
+    physicsProxy: Spine1__phys
+    ragdollProxy: Spine1__ragdoll
+    primitiveType: Capsule
+    parentNode: Spine__ragdoll
+  - oldName: spineC01
+    newName: Spine2
+  - oldName: chest01
+    newName: Spine3
+  - oldName: neck_01
+    newName: Neck
+    physicsProxy: Neck__phys
+    ragdollProxy: Neck__ragdoll
+    primitiveType: Capsule
+    parentNode: Spine1__ragdoll
+  - oldName: head
+    newName: Head
+    physicsProxy: Head__phys
+    ragdollProxy: Head__ragdoll
+    primitiveType: Sphere
+    parentNode: Neck__ragdoll
+  - oldName: mixamorig:HeadTop_End
+    newName: HeadTopEnd
+  - oldName: r_eye01
+    newName: RightEye
+  - oldName: l_eye01
+    newName: LeftEye
+  - oldName: clavicle_r
+    newName: RightShoulder
+    ragdollProxy: RightShoulder__ragdoll
+    primitiveType: Capsule
+    parentNode: Neck__ragdoll
+  - oldName: upperarm_r
+    newName: RightArm
+    physicsProxy: RightArm__phys
+    ragdollProxy: RightArm__ragdoll
+    primitiveType: Capsule
+    parentNode: RightShoulder__ragdoll
+  - oldName: lowerarm_r
+    newName: RightForeArm
+    physicsProxy: RightForeArm__phys
+    ragdollProxy: RightForeArm__ragdoll
+    primitiveType: Capsule
+    parentNode: RightArm__ragdoll
+  - oldName: hand_r
+    newName: RightHand
+    physicsProxy: RightHand__phys
+    ragdollProxy: RightHand__ragdoll
+    primitiveType: Box
+    parentNode: RightForeArm__ragdoll
+  - oldName: pinky_01_r
+    newName: RightHandPinky1
+  - oldName: pinky_02_r
+    newName: RightHandPinky2
+  - oldName: pinky_03_r
+    newName: RightHandPinky3
+  - oldName: pinky_04_r
+    newName: RightHandPinky4
+  - oldName: ring_01_r
+    newName: RightHandRing1
+  - oldName: ring_02_r
+    newName: RightHandRing2
+  - oldName: ring_03_r
+    newName: RightHandRing3
+  - oldName: ring_04_r
+    newName: RightHandRing4
+  - oldName: middle_01_r1
+    newName: RightHandMiddle1
+  - oldName: middle_02_r
+    newName: RightHandMiddle2
+  - oldName: middle_03_r
+    newName: RightHandMiddle3
+  - oldName: middle_04_r
+    newName: RightHandMiddle4
+  - oldName: index_01_r
+    newName: RightHandIndex1
+  - oldName: index_02_r
+    newName: RightHandIndex2
+  - oldName: index_03_r
+    newName: RightHandIndex3
+  - oldName: index_04_r
+    newName: RightHandIndex4
+  - oldName: thumb_01_r
+    newName: RightHandThumb1
+  - oldName: thumb_02_r
+    newName: RightHandThumb2
+  - oldName: thumb_03_r
+    newName: RightHandThumb3
+  - oldName: thumb_04_r
+    newName: RightHandThumb4
+  - oldName: clavicle_l
+    newName: LeftShoulder
+    ragdollProxy: LeftShoulder__ragdoll
+    primitiveType: Capsule
+    parentNode: Neck__ragdoll
+  - oldName: upperarm_l
+    newName: LeftArm
+    physicsProxy: LeftArm__phys
+    ragdollProxy: LeftArm__ragdoll
+    primitiveType: Capsule
+    parentNode: LeftShoulder__ragdoll
+  - oldName: lowerarm_l
+    newName: LeftForeArm
+    physicsProxy: LeftForeArm__phys
+    ragdollProxy: LeftForeArm__ragdoll
+    primitiveType: Capsule
+    parentNode: LeftArm__ragdoll
+  - oldName: hand_l
+    newName: LeftHand
+    physicsProxy: LeftHand__phys
+    ragdollProxy: LeftHand__ragdoll
+    primitiveType: Capsule
+    parentNode: LeftForeArm__ragdoll
+  - oldName: thumb_01_l
+    newName: LeftHandThumb1
+  - oldName: thumb_02_l
+    newName: LeftHandThumb2
+  - oldName: thumb_03_l
+    newName: LeftHandThumb3
+  - oldName: thumb_04_l
+    newName: LeftHandThumb4
+  - oldName: index_01_l
+    newName: LeftHandIndex1
+  - oldName: index_02_l
+    newName: LeftHandIndex2
+  - oldName: index_03_l
+    newName: LeftHandIndex3
+  - oldName: index_04_l
+    newName: LeftHandIndex4
+  - oldName: middle_01_l1
+    newName: LeftHandMiddle1
+  - oldName: middle_02_l
+    newName: LeftHandMiddle2
+  - oldName: middle_03_l
+    newName: LeftHandMiddle3
+  - oldName: middle_04_l
+    newName: LeftHandMiddle4
+  - oldName: ring_01_l
+    newName: LeftHandRing1
+  - oldName: ring_02_l
+    newName: LeftHandRing2
+  - oldName: ring_03_l
+    newName: LeftHandRing3
+  - oldName: ring_04_l
+    newName: LeftHandRing4
+  - oldName: pinky_01_l
+    newName: LeftHandPinky1
+  - oldName: pinky_02_l
+    newName: LeftHandPinky2
+  - oldName: pinky_03_l
+    newName: LeftHandPinky3
+  - oldName: pinky_04_l
+    newName: LeftHandPinky4
+  - oldName: thigh_r01
+    newName: RightUpLeg
+    physicsProxy: RightUpLeg__phys
+    ragdollProxy: RightUpLeg__ragdoll
+    primitiveType: Capsule
+    parentNode: Hips__ragdoll
+  - oldName: knee_r01
+    newName: RightLeg
+    physicsProxy: RightLeg__phys
+    ragdollProxy: RightLeg__ragdoll
+    primitiveType: Capsule
+    parentNode: RightUpLeg__ragdoll
+  - oldName: ankle_r01
+    newName: RightFoot
+    physicsProxy: RightFoot__phys
+    ragdollProxy: RightFoot__ragdoll
+    primitiveType: Capsule
+    parentNode: RightLeg__ragdoll
+  - oldName: ball_r01
+    newName: RightToeBase
+  - oldName: footend_r01
+    newName: RightToeEnd
+  - oldName: thigh_l01
+    newName: LeftUpLeg
+    physicsProxy: LeftUpLeg__phys
+    ragdollProxy: LeftUpLeg__ragdoll
+    primitiveType: Capsule
+    parentNode: Hips__ragdoll
+  - oldName: knee_l01
+    newName: LeftLeg
+    physicsProxy: LeftLeg__phys
+    ragdollProxy: LeftLeg__ragdoll
+    primitiveType: Capsule
+    parentNode: LeftUpLeg__ragdoll
+  - oldName: ankle_l01
+    newName: LeftFoot
+    physicsProxy: LeftFoot__phys
+    ragdollProxy: LeftFoot__ragdoll
+    primitiveType: Capsule
+    parentNode: LeftLeg__ragdoll
+  - oldName: ball_l01
+    newName: LeftToeBase
+  - oldName: footend_l01
+    newName: LeftToeEnd

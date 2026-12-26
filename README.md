@@ -1,55 +1,75 @@
 # FBXTool
 
-This is a tool I have adapted from [link another project](https://github.com/L0rdCha0s/FBXJointRenamer) to help me process animated characters and animations into a format that is more friendly for CRYENGINE to deal with.
+This is a tool I have adapted from [another project](https://github.com/L0rdCha0s/FBXJointRenamer) to help me process animated characters and animations into a format that is friendlier for the engine they are going to, such as Unreal Engine or CRYENGINE.
 
 A lot of sources for animations have unique names for the same basic set of bones, and this can add a lot of time to an otherwise automatic task.
 
-At present it has a couple of simple functions:
+It can:
 
-* bulk rename bones, using a configuration file
-* dump out a list of the bones, and their pre and post rotations
-* rename the first animation in an FBX file so it matches the actual file name - I use this to bulk rename animations, since it can work in conjunction with a command line or regex based renaming utility.
-* apply a couple of fixes specific to Mixamo characters
+* bulk rename bones, using a YAML configuration file
+* rename the first animation in an FBX file so it matches the actual file name. It always does this, so I can bulk rename animations with a command line or regex based renaming utility
+* turn a scene to Y up, or to Z up for Unreal Engine and CRYENGINE
+* apply a few fixes specific to Mixamo characters
+* add IK bones to the skeleton (CRYENGINE SPECIFIC)
 
-In progress is work on:
-
-* adding IK bones to the skeleton (CRYENGINE SPECIFIC)
-* adding properly named physics and ragdoll proxies (CRYENGINE SPECIFIC)
+Everything else in the file is written back as it was read, in the format it came in, binary or ASCII. Only the comments in an ASCII file are lost. It needs FBX 7 (2011) or later; most exporters have written that for years.
 
 # Example Use
 
-```
-.\bin\x64\Debug\fbxtool.exe -i human_female.fbx -o renamed\human_female.fbx -v -j .\mixamo-to-autodesk.json -f
-```
-
-Reads an input file called human_female.fbx and outputs to a different folder a file with the same name. Don't try and output to the same folder, unless you give the file a new name!
-
-Joint naming is taken from the mixamo-to-autodesk.json file. We apply fixes appropriate for Mixamo models. There are a couple of joint naming files already created. It's quite easy to make your own as well.
-
-Run the program with with -h to see the command lines options on offer e.g.
+One file, with the Mixamo names and fixes:
 
 ```
-.\bin\x64\Debug\fbxtool.exe -h
+fbxtool -i human_female.fbx -o renamed/human_female.fbx -v -j mixamo-to-autodesk.yaml -f
 ```
+
+A whole folder of Motus animations, for a MetaHuman in Unreal Engine:
+
+```
+fbxtool -b -i ../motus/locomotion -o renamed -j motus-to-metahuman.yaml -z
+```
+
+The same for Mixamo, where `-f` also adds the root bone a MetaHuman needs:
+
+```
+fbxtool -b -i mixamo -o renamed -j mixamo-to-metahuman.yaml -f -z
+```
+
+Without `-o`, a single file is replaced. Run the program with `-h` to see all the options.
+
+## Which way is up
+
+The tool writes a right-handed scene with Y up and +Z to the front, as Jettison, glTF and Maya have it. A file that is already like that keeps its transforms untouched. `-z` writes Z up and -Y to the front instead: use it for Unreal Engine and CRYENGINE, where a root bone then comes out with no rotation. Only the objects at the top of the scene are turned, with the bind poses to match; every bone below them keeps its keys.
+
+# Bone Maps
+
+| File | From | To |
+| --- | --- | --- |
+| `mixamo-to-autodesk.yaml` | Mixamo | Autodesk (HumanIK) names |
+| `mixamo-to-metahuman.yaml` | Mixamo | Unreal Engine 5.8 MetaHuman body |
+| `resonance-to-autodesk.yaml` | Resonance | Autodesk names |
+| `motus-to-metahuman.yaml` | Motus, with Autodesk names | Unreal Engine 5.8 MetaHuman body |
+
+It's quite easy to make your own. Only `oldName` and `newName` are read; bones that aren't listed keep their names:
+
+```yaml
+joints:
+  - oldName: mixamorig:Hips
+    newName: Hips
+```
+
+A map changes names, not proportions, the number of bones or the way each bone points. MetaHuman has more spine, neck and hand bones than Motus or Mixamo, and Mixamo's bones point along Y where MetaHuman's point along X. Use Unreal's IK Retargeter to fit the animations to a MetaHuman's body.
 
 # Building the Code
 
-I am using Visual Studio 2022 for the solution. It should work with a standard install of VS2022 as at 22 June 2022. NOTE: Some of the libraries have been updated from the older versions to match what I have installed with VS. It should be pretty simple to install those libraries if you are missing them, or switch to a different library for your project.
-
-You will require a copy of the FBX SDK from Autodesk installed onto your machine. The project is using version 2018.1.1 but is code compatible with some older versions. You can either download and install [link FBX SDK 2018.1.1](https://www.autodesk.com/developer-network/platform-technologies/fbx-sdk-2018-1-1) or use another version if you already have that installed. If you choose to use a different version you will need to change the project "VC++ Directories" include and library settings to include the header files and libraries.
-
-By default, FBX SDK 2018.1.1 will want to install the libraries at:
+It builds with CMake, Ninja and Clang 21 as C++20, and is developed on NixOS. `devenv shell` provides the tools:
 
 ```
-C:\Program Files\Autodesk\FBX\FBX SDK\2018.0
+devenv shell
+cmake --preset clang-release
+cmake --build --preset clang-release
+./build/clang-release/source/apps/fbxtool/fbxtool -h
 ```
 
-I suggest you use the default installation location, as that is where I always install SDKs.
+The first configure downloads the libraries, at pinned versions: [ufbx](https://github.com/ufbx/ufbx) to read FBX, [yaml-cpp](https://github.com/jbeder/yaml-cpp) and, for the tests, [doctest](https://github.com/doctest/doctest). The Autodesk FBX SDK is no longer needed.
 
-If you choose to install them elsewhere be sure to edit the project settings and make sure the "VC++ Include Directories" and ""VC++ Library Directories" " are set correctly. Mine are set to:
-
-```
-INCLUDES:     C:\Program Files\Autodesk\FBX\FBX SDK\2018.0\include;
-LIBRARIES:    C:\Program Files\Autodesk\FBX\FBX SDK\2018.0\lib\vs2015\$(PlatformTarget)\$(Configuration);
-```
-
+`scripts/check.sh` runs the tests and checks the code against the [coding standards](docs/coding-standards.md).

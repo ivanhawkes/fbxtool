@@ -1,0 +1,111 @@
+# Mixamo's bones, by the names of Unreal Engine 5.8's MetaHuman body skeleton (metahuman_base_skel).
+# Use it with --fixamo, which adds the root bone a MetaHuman has and Mixamo has not, and --z-up.
+#
+# Mixamo has three spine bones and MetaHuman five: they are mapped as Motus's are
+# (motus-to-metahuman.yaml). The bones that end a chain, and the eyes, have no counterpart in the body
+# skeleton and keep their names.
+joints:
+  - oldName: mixamorig:Hips
+    newName: pelvis
+  - oldName: mixamorig:Spine
+    newName: spine_01
+  - oldName: mixamorig:Spine1
+    newName: spine_04
+  - oldName: mixamorig:Spine2
+    newName: spine_05
+  - oldName: mixamorig:Neck
+    newName: neck_01
+  - oldName: mixamorig:Head
+    newName: head
+  - oldName: mixamorig:RightShoulder
+    newName: clavicle_r
+  - oldName: mixamorig:RightArm
+    newName: upperarm_r
+  - oldName: mixamorig:RightForeArm
+    newName: lowerarm_r
+  - oldName: mixamorig:RightHand
+    newName: hand_r
+  - oldName: mixamorig:RightHandPinky1
+    newName: pinky_01_r
+  - oldName: mixamorig:RightHandPinky2
+    newName: pinky_02_r
+  - oldName: mixamorig:RightHandPinky3
+    newName: pinky_03_r
+  - oldName: mixamorig:RightHandRing1
+    newName: ring_01_r
+  - oldName: mixamorig:RightHandRing2
+    newName: ring_02_r
+  - oldName: mixamorig:RightHandRing3
+    newName: ring_03_r
+  - oldName: mixamorig:RightHandMiddle1
+    newName: middle_01_r
+  - oldName: mixamorig:RightHandMiddle2
+    newName: middle_02_r
+  - oldName: mixamorig:RightHandMiddle3
+    newName: middle_03_r
+  - oldName: mixamorig:RightHandIndex1
+    newName: index_01_r
+  - oldName: mixamorig:RightHandIndex2
+    newName: index_02_r
+  - oldName: mixamorig:RightHandIndex3
+    newName: index_03_r
+  - oldName: mixamorig:RightHandThumb1
+    newName: thumb_01_r
+  - oldName: mixamorig:RightHandThumb2
+    newName: thumb_02_r
+  - oldName: mixamorig:RightHandThumb3
+    newName: thumb_03_r
+  - oldName: mixamorig:LeftShoulder
+    newName: clavicle_l
+  - oldName: mixamorig:LeftArm
+    newName: upperarm_l
+  - oldName: mixamorig:LeftForeArm
+    newName: lowerarm_l
+  - oldName: mixamorig:LeftHand
+    newName: hand_l
+  - oldName: mixamorig:LeftHandThumb1
+    newName: thumb_01_l
+  - oldName: mixamorig:LeftHandThumb2
+    newName: thumb_02_l
+  - oldName: mixamorig:LeftHandThumb3
+    newName: thumb_03_l
+  - oldName: mixamorig:LeftHandIndex1
+    newName: index_01_l
+  - oldName: mixamorig:LeftHandIndex2
+    newName: index_02_l
+  - oldName: mixamorig:LeftHandIndex3
+    newName: index_03_l
+  - oldName: mixamorig:LeftHandMiddle1
+    newName: middle_01_l
+  - oldName: mixamorig:LeftHandMiddle2
+    newName: middle_02_l
+  - oldName: mixamorig:LeftHandMiddle3
+    newName: middle_03_l
+  - oldName: mixamorig:LeftHandRing1
+    newName: ring_01_l
+  - oldName: mixamorig:LeftHandRing2
+    newName: ring_02_l
+  - oldName: mixamorig:LeftHandRing3
+    newName: ring_03_l
+  - oldName: mixamorig:LeftHandPinky1
+    newName: pinky_01_l
+  - oldName: mixamorig:LeftHandPinky2
+    newName: pinky_02_l
+  - oldName: mixamorig:LeftHandPinky3
+    newName: pinky_03_l
+  - oldName: mixamorig:RightUpLeg
+    newName: thigh_r
+  - oldName: mixamorig:RightLeg
+    newName: calf_r
+  - oldName: mixamorig:RightFoot
+    newName: foot_r
+  - oldName: mixamorig:RightToeBase
+    newName: ball_r
+  - oldName: mixamorig:LeftUpLeg
+    newName: thigh_l
+  - oldName: mixamorig:LeftLeg
+    newName: calf_l
+  - oldName: mixamorig:LeftFoot
+    newName: foot_l
+  - oldName: mixamorig:LeftToeBase
+    newName: ball_l

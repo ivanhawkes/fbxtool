@@ -1,0 +1,18 @@
+# Jettison's formatting rules, kept the same as its .clang-format. scripts/check.sh enforces them.
+# Needs clang-format 20 or newer, where BinPackParameters became a string.
+BasedOnStyle: Microsoft
+AlignAfterOpenBracket: AlwaysBreak
+AllowShortBlocksOnASingleLine: Always
+AllowShortCaseLabelsOnASingleLine: true
+BinPackArguments: true
+BinPackParameters: BinPack
+BreakBeforeBraces: Allman
+ColumnLimit: 104
+ContinuationIndentWidth: 4
+DisableFormat: false
+IndentCaseLabels: true
+IndentWidth: 4
+Standard: Latest
+TabWidth: 4
+UseTab: ForIndentation
+MaxEmptyLinesToKeep: 2

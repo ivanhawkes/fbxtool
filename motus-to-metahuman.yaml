@@ -1,0 +1,132 @@
+# The Motus locomotion animations' bones, by the names of Unreal Engine 5.8's MetaHuman body skeleton
+# (metahuman_base_skel).
+#
+# Motus has three spine bones and MetaHuman five. Spine2 carries the neck and shoulders, as spine_05
+# does, and Spine1 is 59% of the way from Spine to Spine2, as spine_04 is 60% of the way from spine_01
+# to spine_05. spine_02, spine_03, neck_02 and the metacarpals have no Motus bone.
+#
+# The ik_* bones keep their names, which are Unreal's own, and so do hand_l_wep and hand_r_wep, which
+# MetaHuman has no bone for.
+joints:
+  - oldName: Reference
+    newName: root
+  - oldName: Hips
+    newName: pelvis
+  - oldName: Spine
+    newName: spine_01
+  - oldName: Spine1
+    newName: spine_04
+  - oldName: Spine2
+    newName: spine_05
+  - oldName: Neck
+    newName: neck_01
+  - oldName: Head
+    newName: head
+  - oldName: LeftShoulder
+    newName: clavicle_l
+  - oldName: LeftArm
+    newName: upperarm_l
+  - oldName: LeftArmRoll
+    newName: upperarm_twist_01_l
+  - oldName: LeftForeArm
+    newName: lowerarm_l
+  - oldName: LeftForeArmRoll
+    newName: lowerarm_twist_01_l
+  - oldName: LeftHand
+    newName: hand_l
+  - oldName: LeftHandThumb1
+    newName: thumb_01_l
+  - oldName: LeftHandThumb2
+    newName: thumb_02_l
+  - oldName: LeftHandThumb3
+    newName: thumb_03_l
+  - oldName: LeftHandIndex1
+    newName: index_01_l
+  - oldName: LeftHandIndex2
+    newName: index_02_l
+  - oldName: LeftHandIndex3
+    newName: index_03_l
+  - oldName: LeftHandMiddle1
+    newName: middle_01_l
+  - oldName: LeftHandMiddle2
+    newName: middle_02_l
+  - oldName: LeftHandMiddle3
+    newName: middle_03_l
+  - oldName: LeftHandRing1
+    newName: ring_01_l
+  - oldName: LeftHandRing2
+    newName: ring_02_l
+  - oldName: LeftHandRing3
+    newName: ring_03_l
+  - oldName: LeftHandPinky1
+    newName: pinky_01_l
+  - oldName: LeftHandPinky2
+    newName: pinky_02_l
+  - oldName: LeftHandPinky3
+    newName: pinky_03_l
+  - oldName: LeftUpLeg
+    newName: thigh_l
+  - oldName: LeftUpLegRoll
+    newName: thigh_twist_01_l
+  - oldName: LeftLeg
+    newName: calf_l
+  - oldName: LeftLegRoll
+    newName: calf_twist_01_l
+  - oldName: LeftFoot
+    newName: foot_l
+  - oldName: LeftToeBase
+    newName: ball_l
+  - oldName: RightShoulder
+    newName: clavicle_r
+  - oldName: RightArm
+    newName: upperarm_r
+  - oldName: RightArmRoll
+    newName: upperarm_twist_01_r
+  - oldName: RightForeArm
+    newName: lowerarm_r
+  - oldName: RightForeArmRoll
+    newName: lowerarm_twist_01_r
+  - oldName: RightHand
+    newName: hand_r
+  - oldName: RightHandThumb1
+    newName: thumb_01_r
+  - oldName: RightHandThumb2
+    newName: thumb_02_r
+  - oldName: RightHandThumb3
+    newName: thumb_03_r
+  - oldName: RightHandIndex1
+    newName: index_01_r
+  - oldName: RightHandIndex2
+    newName: index_02_r
+  - oldName: RightHandIndex3
+    newName: index_03_r
+  - oldName: RightHandMiddle1
+    newName: middle_01_r
+  - oldName: RightHandMiddle2
+    newName: middle_02_r
+  - oldName: RightHandMiddle3
+    newName: middle_03_r
+  - oldName: RightHandRing1
+    newName: ring_01_r
+  - oldName: RightHandRing2
+    newName: ring_02_r
+  - oldName: RightHandRing3
+    newName: ring_03_r
+  - oldName: RightHandPinky1
+    newName: pinky_01_r
+  - oldName: RightHandPinky2
+    newName: pinky_02_r
+  - oldName: RightHandPinky3
+    newName: pinky_03_r
+  - oldName: RightUpLeg
+    newName: thigh_r
+  - oldName: RightUpLegRoll
+    newName: thigh_twist_01_r
+  - oldName: RightLeg
+    newName: calf_r
+  - oldName: RightLegRoll
+    newName: calf_twist_01_r
+  - oldName: RightFoot
+    newName: foot_r
+  - oldName: RightToeBase
+    newName: ball_r

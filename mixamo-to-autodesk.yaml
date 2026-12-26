@@ -1,0 +1,208 @@
+joints:
+  - oldName: mixamorig:Hips
+    newName: Hips
+    physicsProxy: Hips__phys
+    ragdollProxy: Hips__ragdoll
+    primitiveType: Capsule
+  - oldName: mixamorig:Spine
+    newName: Spine
+    physicsProxy: Spine__phys
+    ragdollProxy: Spine__ragdoll
+    primitiveType: Capsule
+    parentNode: Hips__ragdoll
+  - oldName: mixamorig:Spine1
+    newName: Spine1
+    physicsProxy: Spine1__phys
+    ragdollProxy: Spine1__ragdoll
+    primitiveType: Capsule
+    parentNode: Spine__ragdoll
+  - oldName: mixamorig:Spine2
+    newName: Spine2
+  - oldName: mixamorig:Neck
+    newName: Neck
+    physicsProxy: Neck__phys
+    ragdollProxy: Neck__ragdoll
+    primitiveType: Capsule
+    parentNode: Spine1__ragdoll
+  - oldName: mixamorig:Head
+    newName: Head
+    physicsProxy: Head__phys
+    ragdollProxy: Head__ragdoll
+    primitiveType: Sphere
+    parentNode: Neck__ragdoll
+  - oldName: mixamorig:HeadTop_End
+    newName: HeadTopEnd
+  - oldName: mixamorig:RightEye
+    newName: RightEye
+  - oldName: mixamorig:LeftEye
+    newName: LeftEye
+  - oldName: mixamorig:RightShoulder
+    newName: RightShoulder
+    ragdollProxy: RightShoulder__ragdoll
+    primitiveType: Capsule
+    parentNode: Neck__ragdoll
+  - oldName: mixamorig:RightArm
+    newName: RightArm
+    physicsProxy: RightArm__phys
+    ragdollProxy: RightArm__ragdoll
+    primitiveType: Capsule
+    parentNode: RightShoulder__ragdoll
+  - oldName: mixamorig:RightForeArm
+    newName: RightForeArm
+    physicsProxy: RightForeArm__phys
+    ragdollProxy: RightForeArm__ragdoll
+    primitiveType: Capsule
+    parentNode: RightArm__ragdoll
+  - oldName: mixamorig:RightHand
+    newName: RightHand
+    physicsProxy: RightHand__phys
+    ragdollProxy: RightHand__ragdoll
+    primitiveType: Box
+    parentNode: RightForeArm__ragdoll
+  - oldName: mixamorig:RightHandPinky1
+    newName: RightHandPinky1
+  - oldName: mixamorig:RightHandPinky2
+    newName: RightHandPinky2
+  - oldName: mixamorig:RightHandPinky3
+    newName: RightHandPinky3
+  - oldName: mixamorig:RightHandPinky4
+    newName: RightHandPinky4
+  - oldName: mixamorig:RightHandRing1
+    newName: RightHandRing1
+  - oldName: mixamorig:RightHandRing2
+    newName: RightHandRing2
+  - oldName: mixamorig:RightHandRing3
+    newName: RightHandRing3
+  - oldName: mixamorig:RightHandRing4
+    newName: RightHandRing4
+  - oldName: mixamorig:RightHandMiddle1
+    newName: RightHandMiddle1
+  - oldName: mixamorig:RightHandMiddle2
+    newName: RightHandMiddle2
+  - oldName: mixamorig:RightHandMiddle3
+    newName: RightHandMiddle3
+  - oldName: mixamorig:RightHandMiddle4
+    newName: RightHandMiddle4
+  - oldName: mixamorig:RightHandIndex1
+    newName: RightHandIndex1
+  - oldName: mixamorig:RightHandIndex2
+    newName: RightHandIndex2
+  - oldName: mixamorig:RightHandIndex3
+    newName: RightHandIndex3
+  - oldName: mixamorig:RightHandIndex4
+    newName: RightHandIndex4
+  - oldName: mixamorig:RightHandThumb1
+    newName: RightHandThumb1
+  - oldName: mixamorig:RightHandThumb2
+    newName: RightHandThumb2
+  - oldName: mixamorig:RightHandThumb3
+    newName: RightHandThumb3
+  - oldName: mixamorig:RightHandThumb4
+    newName: RightHandThumb4
+  - oldName: mixamorig:LeftShoulder
+    newName: LeftShoulder
+    ragdollProxy: LeftShoulder__ragdoll
+    primitiveType: Capsule
+    parentNode: Neck__ragdoll
+  - oldName: mixamorig:LeftArm
+    newName: LeftArm
+    physicsProxy: LeftArm__phys
+    ragdollProxy: LeftArm__ragdoll
+    primitiveType: Capsule
+    parentNode: LeftShoulder__ragdoll
+  - oldName: mixamorig:LeftForeArm
+    newName: LeftForeArm
+    physicsProxy: LeftForeArm__phys
+    ragdollProxy: LeftForeArm__ragdoll
+    primitiveType: Capsule
+    parentNode: LeftArm__ragdoll
+  - oldName: mixamorig:LeftHand
+    newName: LeftHand
+    physicsProxy: LeftHand__phys
+    ragdollProxy: LeftHand__ragdoll
+    primitiveType: Capsule
+    parentNode: LeftForeArm__ragdoll
+  - oldName: mixamorig:LeftHandThumb1
+    newName: LeftHandThumb1
+  - oldName: mixamorig:LeftHandThumb2
+    newName: LeftHandThumb2
+  - oldName: mixamorig:LeftHandThumb3
+    newName: LeftHandThumb3
+  - oldName: mixamorig:LeftHandThumb4
+    newName: LeftHandThumb4
+  - oldName: mixamorig:LeftHandIndex1
+    newName: LeftHandIndex1
+  - oldName: mixamorig:LeftHandIndex2
+    newName: LeftHandIndex2
+  - oldName: mixamorig:LeftHandIndex3
+    newName: LeftHandIndex3
+  - oldName: mixamorig:LeftHandIndex4
+    newName: LeftHandIndex4
+  - oldName: mixamorig:LeftHandMiddle1
+    newName: LeftHandMiddle1
+  - oldName: mixamorig:LeftHandMiddle2
+    newName: LeftHandMiddle2
+  - oldName: mixamorig:LeftHandMiddle3
+    newName: LeftHandMiddle3
+  - oldName: mixamorig:LeftHandMiddle4
+    newName: LeftHandMiddle4
+  - oldName: mixamorig:LeftHandRing1
+    newName: LeftHandRing1
+  - oldName: mixamorig:LeftHandRing2
+    newName: LeftHandRing2
+  - oldName: mixamorig:LeftHandRing3
+    newName: LeftHandRing3
+  - oldName: mixamorig:LeftHandRing4
+    newName: LeftHandRing4
+  - oldName: mixamorig:LeftHandPinky1
+    newName: LeftHandPinky1
+  - oldName: mixamorig:LeftHandPinky2
+    newName: LeftHandPinky2
+  - oldName: mixamorig:LeftHandPinky3
+    newName: LeftHandPinky3
+  - oldName: mixamorig:LeftHandPinky4
+    newName: LeftHandPinky4
+  - oldName: mixamorig:RightUpLeg
+    newName: RightUpLeg
+    physicsProxy: RightUpLeg__phys
+    ragdollProxy: RightUpLeg__ragdoll
+    primitiveType: Capsule
+    parentNode: Hips__ragdoll
+  - oldName: mixamorig:RightLeg
+    newName: RightLeg
+    physicsProxy: RightLeg__phys
+    ragdollProxy: RightLeg__ragdoll
+    primitiveType: Capsule
+    parentNode: RightUpLeg__ragdoll
+  - oldName: mixamorig:RightFoot
+    newName: RightFoot
+    physicsProxy: RightFoot__phys
+    ragdollProxy: RightFoot__ragdoll
+    primitiveType: Capsule
+    parentNode: RightLeg__ragdoll
+  - oldName: mixamorig:RightToeBase
+    newName: RightToeBase
+  - oldName: mixamorig:RightToe_End
+    newName: RightToeEnd
+  - oldName: mixamorig:LeftUpLeg
+    newName: LeftUpLeg
+    physicsProxy: LeftUpLeg__phys
+    ragdollProxy: LeftUpLeg__ragdoll
+    primitiveType: Capsule
+    parentNode: Hips__ragdoll
+  - oldName: mixamorig:LeftLeg
+    newName: LeftLeg
+    physicsProxy: LeftLeg__phys
+    ragdollProxy: LeftLeg__ragdoll
+    primitiveType: Capsule
+    parentNode: LeftUpLeg__ragdoll
+  - oldName: mixamorig:LeftFoot
+    newName: LeftFoot
+    physicsProxy: LeftFoot__phys
+    ragdollProxy: LeftFoot__ragdoll
+    primitiveType: Capsule
+    parentNode: LeftLeg__ragdoll
+  - oldName: mixamorig:LeftToeBase
+    newName: LeftToeBase
+  - oldName: mixamorig:LeftToe_End
+    newName: LeftToeEnd

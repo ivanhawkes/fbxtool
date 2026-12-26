@@ -1,0 +1,42 @@
+{
+	"version": 3,
+	"configurePresets": [
+		{
+			"name": "clang-base",
+			"hidden": true,
+			"generator": "Ninja",
+			"binaryDir": "${sourceDir}/build/${presetName}",
+			"cacheVariables": {
+				"CMAKE_C_COMPILER": "clang",
+				"CMAKE_CXX_COMPILER": "clang++",
+				"CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+			}
+		},
+		{
+			"name": "clang-debug",
+			"displayName": "Clang Debug (Ninja)",
+			"inherits": "clang-base",
+			"cacheVariables": {
+				"CMAKE_BUILD_TYPE": "Debug"
+			}
+		},
+		{
+			"name": "clang-release",
+			"displayName": "Clang Release (Ninja)",
+			"inherits": "clang-base",
+			"cacheVariables": {
+				"CMAKE_BUILD_TYPE": "Release"
+			}
+		}
+	],
+	"buildPresets": [
+		{
+			"name": "clang-debug",
+			"configurePreset": "clang-debug"
+		},
+		{
+			"name": "clang-release",
+			"configurePreset": "clang-release"
+		}
+	]
+}
