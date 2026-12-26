@@ -50,6 +50,10 @@
     mypy
   ];
 
+  # The static C library, for the release preset alone. It is not in packages, where ordinary builds would
+  # find it before the shared one.
+  env.FBXTOOL_STATIC_LIBC = "${pkgs.glibc.static}/lib";
+
   delta.enable = true;
 
   languages.cplusplus.enable = true;

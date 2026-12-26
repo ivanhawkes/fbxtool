@@ -32,6 +32,9 @@ block()
 		EXCLUDE_FROM_ALL
 	)
 	FetchContent_MakeAvailable(yaml-cpp)
+
+	# Its licence goes with every copy. ufbx is taken as public domain, which asks for none.
+	install(FILES "${yaml-cpp_SOURCE_DIR}/LICENSE" DESTINATION licences RENAME yaml-cpp.txt)
 endblock()
 
 # Unit tests. MIT. The library and release Jettison uses.

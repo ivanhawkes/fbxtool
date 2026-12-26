@@ -1,0 +1,87 @@
+name: release
+
+# Builds the static archives for Linux and Windows on every push, which also shows that the tool still
+# builds and runs on Windows. Pushing a tag such as v2.0.0 publishes them as a GitHub release.
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        # Newer Windows images have Visual Studio 2026, whose library refuses the Clang 20 they come with.
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Build, test and package
+        run: cmake --workflow --preset release
+
+      - name: Check that the Linux executable needs no library
+        if: runner.os == 'Linux'
+        run: |
+          readelf --dynamic --program-headers build/release/source/apps/fbxtool/fbxtool > headers.txt
+          if grep -E 'NEEDED|INTERP' headers.txt; then exit 1; fi
+
+      - name: Check that the Windows executable needs only Windows
+        if: runner.os == 'Windows'
+        run: |
+          $headers = llvm-readobj --coff-imports build/release/source/apps/fbxtool/fbxtool.exe
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $libraries = $headers | Select-String '^\s*Name: (.+\.dll)$' | ForEach-Object { $_.Matches[0].Groups[1].Value }
+          $libraries
+          if (-not $libraries) { throw "no imports were read" }
+          if ($libraries -match '^(msvcp|vcruntime|ucrtbase|api-ms-win-crt)') { throw "the C++ runtime is not static" }
+
+      # The command-line tests are for Linux alone.
+      - name: Convert a file with the packaged tool, to a name outside the code page
+        if: runner.os == 'Windows'
+        run: |
+          Expand-Archive (Get-Item build/release/fbxtool-*.zip) unpacked
+          $tool = Get-Item unpacked/*/fbxtool.exe
+          $map = Get-Item unpacked/*/mixamo-to-metahuman.yaml
+          $sample = "build/release/_deps/ufbx-src/data/maya_character_7500_binary.fbx"
+          & $tool -i $sample -o "走る.fbx" -j $map
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if (-not (Test-Path "走る.fbx")) { throw "no output under that name" }
+
+      - name: Upload the archive
+        uses: actions/upload-artifact@v7
+        with:
+          name: fbxtool-${{ runner.os }}
+          path: |
+            build/release/fbxtool-*.tar.gz
+            build/release/fbxtool-*.zip
+          if-no-files-found: error
+
+  publish:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download the archives
+        uses: actions/download-artifact@v8
+        with:
+          merge-multiple: true
+
+      # The names hold the version CMakeLists.txt gives, so a tag that differs from it fails here.
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes --title "FBXTool $version" \
+            "fbxtool-$version-linux-x86_64.tar.gz" "fbxtool-$version-windows-amd64.zip"

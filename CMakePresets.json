@@ -1,5 +1,5 @@
 {
-	"version": 3,
+	"version": 6,
 	"configurePresets": [
 		{
 			"name": "clang-base",
@@ -27,6 +27,14 @@
 			"cacheVariables": {
 				"CMAKE_BUILD_TYPE": "Release"
 			}
+		},
+		{
+			"name": "release",
+			"displayName": "Release to download: static, tested and packaged",
+			"inherits": "clang-release",
+			"cacheVariables": {
+				"FBXTOOL_STATIC": "ON"
+			}
 		}
 	],
 	"buildPresets": [
@@ -37,6 +45,48 @@
 		{
 			"name": "clang-release",
 			"configurePreset": "clang-release"
+		},
+		{
+			"name": "release",
+			"configurePreset": "release"
+		}
+	],
+	"testPresets": [
+		{
+			"name": "release",
+			"configurePreset": "release",
+			"output": {
+				"outputOnFailure": true
+			}
+		}
+	],
+	"packagePresets": [
+		{
+			"name": "release",
+			"configurePreset": "release"
+		}
+	],
+	"workflowPresets": [
+		{
+			"name": "release",
+			"steps": [
+				{
+					"type": "configure",
+					"name": "release"
+				},
+				{
+					"type": "build",
+					"name": "release"
+				},
+				{
+					"type": "test",
+					"name": "release"
+				},
+				{
+					"type": "package",
+					"name": "release"
+				}
+			]
 		}
 	]
 }

@@ -84,6 +84,21 @@ cmake --build --preset clang-release
 
 Visual Studio's library refuses a Clang older than it knows: Visual Studio 2022 takes Clang 20, and Visual Studio 2026 needs Clang 22 or newer. The tool needs Windows 10 version 1903 or later.
 
+## Releases
+
+```
+cmake --workflow --preset release
+```
+
+builds, tests and packages the tool for the system it runs on, as `build/release/fbxtool-<version>-<system>`, a `.tar.gz` on Linux and a `.zip` on Windows. The archive holds the executable and the bone maps. The executable is static, so nothing else has to be installed.
+
+GitHub Actions does this for both systems on every push. To publish the archives on the [releases page](https://github.com/ivanhawkes/fbxtool/releases), set the version in `CMakeLists.txt`, then push a tag of the same number:
+
+```
+git tag v2.0.0
+git push origin v2.0.0
+```
+
 ## Checks
 
 `scripts/check.sh` runs the tests and checks the code against the [coding standards](docs/coding-standards.md).
